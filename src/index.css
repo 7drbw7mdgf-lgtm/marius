@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: var(--bg-base);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-surface: var(--bg-surface);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  
+  --color-fg-strong: var(--fg-strong);
+  --color-fg-base: var(--fg-base);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-faint: var(--fg-faint);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-base: #0A0A0B;
+  --bg-panel: #0E0E10;
+  --bg-surface: #0D0D0F;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  
+  --fg-strong: #ffffff;
+  --fg-base: #d1d5db; /* gray-300 */
+  --fg-muted: #9ca3af; /* gray-400 */
+  --fg-subtle: #6b7280; /* gray-500 */
+  --fg-faint: #4b5563; /* gray-600 */
+}
+
+html.light-mode {
+  --bg-base: #f3f4f6; /* gray-100 */
+  --bg-panel: #ffffff;
+  --bg-surface: #f9fafb; /* gray-50 */
+  
+  --fg-strong: #000000;
+  --fg-base: #374151; /* gray-700 */
+  --fg-muted: #4b5563; /* gray-600 */
+  --fg-subtle: #6b7280; /* gray-500 */
+  --fg-faint: #9ca3af; /* gray-400 */
+}
+
+/* Base Light Themes */
+html.light-mode.theme-ocean {
+  --bg-base: #e0f2fe; /* sky-100 */
+  --bg-panel: #ffffff;
+  --bg-surface: #f0f9ff; /* sky-50 */
+}
+
+html.light-mode.theme-forest {
+  --bg-base: #d1fae5; /* emerald-100 */
+  --bg-panel: #ffffff;
+  --bg-surface: #ecfdf5; /* emerald-50 */
+}
+
+html.light-mode.theme-rose {
+  --bg-base: #ffe4e6; /* rose-100 */
+  --bg-panel: #ffffff;
+  --bg-surface: #fff1f2; /* rose-50 */
+}
+
+.theme-ocean {
+  --bg-base: #030f1c;
+  --bg-panel: #06162a;
+  --bg-surface: #051424;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+}
+
+.theme-forest {
+  --bg-base: #041208;
+  --bg-panel: #071c0d;
+  --bg-surface: #06180a;
+  --accent: #10b981;
+  --accent-hover: #34d399;
+}
+
+.theme-rose {
+  --bg-base: #140509;
+  --bg-panel: #200911;
+  --bg-surface: #1a060d;
+  --accent: #f43f5e;
+  --accent-hover: #fb7185;
+}
+
+body {
+  @apply bg-bg-base text-fg-base overflow-hidden font-sans selection:bg-accent/30;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-fg-strong) 10%, transparent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-fg-strong) 20%, transparent);
+}
